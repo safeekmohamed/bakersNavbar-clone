@@ -1,0 +1,296 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#F7F6F2;
+    overflow-x:hidden;
+}
+   /* NAVBAR */
+.navbar{
+    position:fixed;
+    top:215px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:460px;
+    height:60px;
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    background:transparent;
+
+    transition:
+        height .45s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+
+    z-index:1000;
+}
+
+/* Expanded */
+.navbar.open{
+    height:400px;
+}
+
+/* Black Navbar */
+.navbar.active{
+    background:#111;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+
+/* White Navbar */
+.navbar.white{
+    background:#fff;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.nav-top{
+    height:60px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 20px;
+}
+
+.logo{
+    font-size:25px;
+    font-family:Georgia, serif;
+    font-weight:bold;
+    color:#111;
+}
+
+.contact-btn{
+    border:none;
+    background:#111;
+    color:#fff;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.menu-btn{
+    width:24px;
+    height:18px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    cursor:pointer;
+}
+
+.menu-btn span{
+    width:100%;
+    height:2px;
+
+    background:#111;
+
+    border-radius:20px;
+}
+
+/* Black Theme */
+
+.navbar.active .logo{
+    color:#fff;
+}
+
+.navbar.active .menu-btn span{
+    background:#fff;
+}
+
+.navbar.active .contact-btn{
+    background:#fff;
+    color:#111;
+}
+
+/*  HERO */
+
+.hero{
+    height:200vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding-top:520px;
+}
+
+.hero h1{
+    font-size:20px;
+    color:#6B7B80;
+}
+/* EXPANDABLE MENU
+ */
+
+.menu-dropdown{
+    width:100%;
+
+    padding:18px 20px 20px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .3s ease,
+        transform .35s ease;
+
+    transform:translateY(-10px);
+}
+
+.navbar.open .menu-dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.menu-content{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:18px;
+    align-items:start;
+}
+
+.menu-left{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu-left p{
+    font-size:15px;
+    color:#8B8B8B;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.menu-left p:hover{
+    color:#111;
+    transform:translateX(6px);
+}
+
+.menu-left p.active{
+    color:#111;
+    font-weight:600;
+}
+/* IMAGE + FOOTER */
+
+.menu-right{
+    width:100%;
+}
+
+.menu-right img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:20px;
+    display:block;
+    transition:opacity .3s ease;
+}
+
+.menu-footer{
+    margin-top:20px;
+
+    background:#EEF2F2;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#6E7777;
+
+    line-height:1.5;
+}
+/* 
+   FINAL THEMES
+*/
+
+/*  White Expanded Menu  */
+
+.navbar.white{
+    background:#fff;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.navbar.white .logo{
+    color:#111;
+}
+
+.navbar.white .contact-btn{
+    background:#111;
+    color:#fff;
+}
+
+.navbar.white .menu-btn span{
+    background:#111;
+}
+
+/*  Black Expanded Menu  */
+
+.navbar.active{
+    background:#111;
+    box-shadow:0 15px 40px rgba(0,0,0,.22);
+}
+
+.navbar.active .logo{
+    color:#fff;
+}
+
+.navbar.active .contact-btn{
+    background:#fff;
+    color:#111;
+}
+
+.navbar.active .menu-btn span{
+    background:#fff;
+}
+
+/*  Dropdown Colors  */
+
+.navbar.white .menu-left p{
+    color:#777;
+}
+
+.navbar.white .menu-left p.active,
+.navbar.white .menu-left p:hover{
+    color:#111;
+}
+
+.navbar.white .menu-footer{
+    background:#EEF2F2;
+    color:#666;
+}
+
+.navbar.active .menu-left p{
+    color:#BEBEBE;
+}
+
+.navbar.active .menu-left p.active,
+.navbar.active .menu-left p:hover{
+    color:#fff;
+}
+
+.navbar.active .menu-footer{
+    background:#242424;
+    color:#fff;
+}
